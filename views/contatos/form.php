@@ -1,3 +1,27 @@
+<?php
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  try {
+    $p = new Contato(
+      filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL),
+      filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_SPECIAL_CHARS)
+    );
+    $dao = new ContatoDAO();
+    $dao->create($p);
+    $mensagem = "Contato salvo com ID: {$p->getId()}";
+  } catch (Exception $e) {
+    $erro = "Erro: " . $e->getMessage();
+  }
+}
+?>
+<?php if (!empty($mensagem)): ?>
+    <div class="alert alert-<?= $tipoMensagem ?>">
+        <?= $mensagem ?>
+    </div>
+<?php endif; ?>
+
+
 <div class="form-container">
     <h2>Novo Contato</h2>
     <form action="index.php?acao=salvar_contato" method="POST">

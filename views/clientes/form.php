@@ -1,3 +1,23 @@
+<?php
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  try {
+    $p = new Cliente(
+      filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'cpf', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL),
+      filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'endereco', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'imagem', FILTER_SANITIZE_URL)
+    );
+    $dao = new ClienteDAO();
+    $dao->create($p);
+    $mensagem = "Cliente salvo com ID: {$p->getId()}";
+  } catch (Exception $e) {
+    $erro = "Erro: " . $e->getMessage();
+  }
+}
+?>
 <?php if (!empty($mensagem)): ?>
     <div class="alert alert-<?= $tipoMensagem ?>">
         <?= $mensagem ?>

@@ -8,7 +8,7 @@ $classe_dark = ($tema_salvo === 'dark') ? 'dark-mode' : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda</title>
+    <title>ZORA</title>
     <style>
          :root {
             --bg: #f8fafc;
@@ -261,6 +261,18 @@ $classe_dark = ($tema_salvo === 'dark') ? 'dark-mode' : '';
             border-color: #d6e9c6;
         }
 
+        footer.footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--nav);
+            color: var(--texto-light);
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            box-shadow: var(--shadow);
+        }
+
+
         /* RESPONSIVIDADE */
         @media (max-width: 768px) {
             nav { flex-direction: column; gap: 0.5rem; }
@@ -271,7 +283,7 @@ $classe_dark = ($tema_salvo === 'dark') ? 'dark-mode' : '';
 <body class="<?= $classe_dark ?>">
 
     <nav>
-        <h1 style="color: var(--my); margin-right: auto;">MyAgenda</h1>
+        <h1 style="color: var(--my); margin-right: auto;">ZORA</h1>
         <a href="index.php?pagina=contatos" class="btn btn-toggle-theme">Contatos</a>
         <a href="index.php?pagina=clientes" class="btn btn-toggle-theme">Clientes</a>
         <a href="index.php?pagina=produtos" class="btn btn-toggle-theme">Produtos</a>

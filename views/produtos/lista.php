@@ -1,42 +1,55 @@
+<?php
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  try {
+    $p = new Produto(
+      filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'descricao', FILTER_SANITIZE_SPECIAL_CHARS),
+      filter_input(INPUT_POST, 'imagem', FILTER_SANITIZE_URL),
+      filter_input(INPUT_POST, 'preco', FILTER_VALIDATE_FLOAT),
+      filter_input(INPUT_POST, 'quantidade', FILTER_VALIDATE_INT)
+    );
+    $dao = new ProdutoDAO();
+    $dao->create($p);
+    $mensagem = " Produto salvo com ID: {$p->getId()}";
+  } catch (Exception $e) {
+    $erro = " Erro: " . $e->getMessage();
+  }
+}
+
+if (!isset($produtos)) {
+  $produtos = [];
+}
+?>
 <div class="card">
-    <h2>Lista de Produtos</h2>
-    <a href="index.php?pagina=produto_form" class="btn btn-primary">Adicionar Novo Produto</a>
-    <div class="table-container">
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Imagem</th>
-                <th>Nome</th>
-                <th>Descrição</th>
-                <th>Preço</th>
-                <th>Estoque</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <div class="table-container">
-        <tbody>
-            <?php foreach ($produtos as $p): ?>
-            <tr>
-                <td>
-                    <?php 
-                        $caminhoFoto = (!empty($p['imagem']) && file_exists('uploads/' . $p['imagem'])) 
-                                    ? 'uploads/' . $p['imagem'] 
-                                    : 'uploads/noproduto.jpg'; 
-                    ?>
-                    <img src="<?= $caminhoFoto ?>" width="50" height="50" style="object-fit: cover;">
-                </td>
-                <td><?= htmlspecialchars($p['nome']) ?></td>
-                <td><?= htmlspecialchars($p['descricao']) ?></td>
-                <td>R$ <?= number_format($p['preco'], 2, ',', '.') ?></td>
-                <td><?= htmlspecialchars($p['estoque']) ?></td>
-                <td>
-                    <a href="index.php?pagina=produto_editar&id=<?= $p['id'] ?>" class="btn-editar">Editar</a>
-                    <a href="index.php?acao=excluir_produto&id=<?= $p['id'] ?>" class="btn-danger" onclick="return confirm('Excluir?')">Excluir</a>
-                </td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-        </table>
-    </div>
+    <a href="index.php?pagina=produto_form" class="btn btn-primary">Adicionar Produto</a>
+  <div class="table-container">
+    <table border="1" >
+      <thead>
+        <tr>
+            <th>Imagem</th>
+            <th>Nome</th>
+            <th>descrição</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+            <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach($produtos as $p): ?>
+        <tr>
+            <td><img src="<?= $p->getImagem() ?>" alt="<?= $p->getNome() ?>" width="50"></td>
+            <td><?= $p->getNome() ?></td>
+            <td><?= $p->getDescricao() ?></td>
+            <td><?= $p->getPreco() ?></td>
+            <td><?= $p->getEstoque() ?></td>
+            <td>
+                <a href="index.php?pagina=produto_editar&id=<?= $p->getId() ?>" class="btn-editar">Editar</a>
+                <a href="index.php?pagina=produto_excluir&id=<?= $p->getId() ?>"  class="btn-danger" onclick="return confirm('Excluir?')">Excluir</a>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
 </div>
